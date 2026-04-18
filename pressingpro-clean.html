@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PressingPro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0e12;--bg2:#11141a;--bg3:#161a22;--bg4:#1c212b;
+  --border:#232936;--border2:#2d3441;
+  --text:#e8ecf3;--text2:#a4adbf;--text3:#6b7489;
+  --accent:#4a7ec7;--accent2:#6b98d8;--accent-soft:rgba(74,126,199,0.12);
+  --ok:#3fb27f;--warn:#d9a441;--danger:#d66060;
+  --gold:#d4a83a;--silver:#b8b8b8;--bronze:#cd7f32;--vip:#9b59b6;
+  --radius:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow:hidden}
+
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.brand-logo{width:32px;height:32px;background:linear-gradient(135deg,var(--accent) 0%,#2e5a9a 100%);border-radius:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(74,126,199,0.3);color:white;font-family:'Sora';font-weight:700;font-size:16px}
+.brand-name{font-family:'Sora';font-weight:600;font-size:16px}
+.brand-sub{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:1px}
+
+.nav{flex:1;padding:10px;overflow-y:auto}
+.nav-group{margin-bottom:12px}
+.nav-group-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);padding:4px 10px 6px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius);color:var(--text2);cursor:pointer;font-size:13px;font-weight:500;transition:all 0.15s;margin-bottom:1px}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent2)}
+.nav-item svg{width:16px;height:16px;stroke-width:1.8;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--bg4);color:var(--text2);font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600}
+.nav-item.active .nav-badge{background:var(--accent);color:white}
+
+.sidebar-footer{padding:12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3a5a8a,#4a7ec7);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:13px}
+
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:56px;border-bottom:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0}
+.topbar-title{font-family:'Sora';font-size:15px;font-weight:600}
+.topbar-sub{font-size:12px;color:var(--text3)}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.content{flex:1;overflow-y:auto;padding:24px}
+
+.btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:all 0.2s;position:relative;overflow:hidden}
+.btn:hover{background:var(--bg4);border-color:#3a4355;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:14px;height:14px;stroke-width:2}
+
+/* Bouton PRIMARY - Bleu électrique avec flash */
+.btn-primary{
+  background:linear-gradient(135deg,#4a7ec7 0%,#2e5a9a 100%);
+  border:1px solid #5a8ed7;
+  color:white;
+  font-weight:600;
+  box-shadow:0 2px 8px rgba(74,126,199,0.35),inset 0 1px 0 rgba(255,255,255,0.15);
+  text-shadow:0 1px 2px rgba(0,0,0,0.2);
+}
+.btn-primary::before{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+  transition:left 0.6s;
+}
+.btn-primary:hover{
+  background:linear-gradient(135deg,#5a8ed7 0%,#3e70b8 100%);
+  box-shadow:0 4px 16px rgba(74,126,199,0.55),inset 0 1px 0 rgba(255,255,255,0.25);
+  transform:translateY(-2px);
+}
+.btn-primary:hover::before{left:100%}
+
+/* Bouton OR - Premium doré avec glow */
+.btn-gold{
+  background:linear-gradient(135deg,#f4d06f 0%,#d4a83a 50%,#a67d1e 100%);
+  border:1px solid #f4d06f;
+  color:#1a1208;
+  font-weight:700;
+  box-shadow:0 2px 12px rgba(212,168,58,0.4),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.2);
+  text-shadow:0 1px 0 rgba(255,255,255,0.3);
+  position:relative;
+  overflow:hidden;
+}
+.btn-gold::before{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);
+  transition:left 0.5s;
+}
+.btn-gold:hover{
+  background:linear-gradient(135deg,#ffe086 0%,#f4d06f 50%,#d4a83a 100%);
+  box-shadow:0 6px 24px rgba(212,168,58,0.7),inset 0 1px 0 rgba(255,255,255,0.6),0 0 30px rgba(244,208,111,0.5);
+  transform:translateY(-2px);
+}
+.btn-gold:hover::before{left:100%}
+.btn-gold:active{transform:translateY(0)}
+
+/* Bouton VIP - Violet néon */
+.btn-vip{
+  background:linear-gradient(135deg,#a855f7 0%,#9b59b6 50%,#7c3aed 100%);
+  border:1px solid #c084fc;
+  color:white;
+  font-weight:700;
+  box-shadow:0 2px 12px rgba(168,85,247,0.5),inset 0 1px 0 rgba(255,255,255,0.3);
+  text-shadow:0 1px 3px rgba(0,0,0,0.3);
+}
+.btn-vip:hover{
+  background:linear-gradient(135deg,#c084fc 0%,#a855f7 50%,#9333ea 100%);
+  box-shadow:0 6px 24px rgba(168,85,247,0.8),0 0 40px rgba(192,132,252,0.4);
+  transform:translateY(-2px);
+}
+
+/* Bouton SUCCESS - Vert flash */
+.btn-success{
+  background:linear-gradient(135deg,#4ade80 0%,#3fb27f 50%,#22c55e 100%);
+  border:1px solid #4ade80;
+  color:#052e16;
+  font-weight:700;
+  box-shadow:0 2px 12px rgba(63,178,127,0.5),inset 0 1px 0 rgba(255,255,255,0.4);
+  text-shadow:0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-success:hover{
+  background:linear-gradient(135deg,#86efac 0%,#4ade80 50%,#22c55e 100%);
+  box-shadow:0 6px 24px rgba(63,178,127,0.7),0 0 30px rgba(134,239,172,0.4);
+  transform:translateY(-2px);
+}
+
+/* Bouton FLASH - Effet éclair animé */
+.btn-flash{
+  background:linear-gradient(135deg,#4a7ec7 0%,#2e5a9a 100%);
+  border:1px solid #5a8ed7;
+  color:white;
+  font-weight:700;
+  box-shadow:0 2px 8px rgba(74,126,199,0.4);
+  animation:pulse-flash 2s ease-in-out infinite;
+  position:relative;
+  overflow:hidden;
+}
+.btn-flash::after{
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,0.3) 50%,transparent 60%);
+  animation:sweep 3s linear infinite;
+  pointer-events:none;
+}
+@keyframes pulse-flash{
+  0%,100%{box-shadow:0 2px 8px rgba(74,126,199,0.4),0 0 0 0 rgba(74,126,199,0.5)}
+  50%{box-shadow:0 4px 16px rgba(74,126,199,0.6),0 0 0 8px rgba(74,126,199,0)}
+}
+@keyframes sweep{
+  0%{transform:translateX(-100%) translateY(-100%)}
+  100%{transform:translateX(50%) translateY(50%)}
+}
+
+/* Bouton DANGER - Rouge avec glow */
+.btn-danger{
+  background:linear-gradient(135deg,#ef4444 0%,#d66060 100%);
+  border:1px solid #f87171;
+  color:white;
+  font-weight:600;
+  box-shadow:0 2px 8px rgba(214,96,96,0.4),inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-danger:hover{
+  background:linear-gradient(135deg,#f87171 0%,#ef4444 100%);
+  box-shadow:0 6px 20px rgba(239,68,68,0.6);
+  transform:translateY(-2px);
+}
+
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text2)}
+.btn-ghost:hover{background:var(--bg3);color:var(--text)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-icon{padding:6px;width:30px;height:30px;justify-content:center}
+
+/* KPI premium avec glow */
+.kpi{
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.3s;
+}
+.kpi::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  opacity:0.6;
+}
+.kpi:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.3),0 0 0 1px var(--accent);
+  border-color:var(--accent);
+}
+
+/* KPI doré pour les premium */
+.kpi-gold{
+  background:linear-gradient(135deg,rgba(244,208,111,0.08) 0%,rgba(212,168,58,0.04) 100%);
+  border-color:rgba(244,208,111,0.3);
+}
+.kpi-gold::before{
+  background:linear-gradient(90deg,#f4d06f,#d4a83a,#a67d1e);
+  height:3px;
+  opacity:1;
+  box-shadow:0 0 10px rgba(244,208,111,0.5);
+}
+.kpi-gold .kpi-value{
+  background:linear-gradient(135deg,#f4d06f 0%,#d4a83a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:600;margin-bottom:8px}
+.kpi-value{font-family:'Sora';font-size:28px;font-weight:700;letter-spacing:-0.5px}
+.kpi-sub{font-size:11px;color:var(--text2);margin-top:4px}
+
+/* Badges premium animés */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;letter-spacing:0.3px}
+.badge-gold{
+  background:linear-gradient(135deg,#f4d06f 0%,#d4a83a 100%);
+  color:#1a1208;
+  box-shadow:0 2px 8px rgba(212,168,58,0.4);
+  text-shadow:0 1px 0 rgba(255,255,255,0.3);
+}
+.badge-vip{
+  background:linear-gradient(135deg,#a855f7 0%,#7c3aed 100%);
+  color:white;
+  box-shadow:0 2px 8px rgba(168,85,247,0.5);
+  animation:vip-pulse 2s ease-in-out infinite;
+}
+@keyframes vip-pulse{
+  0%,100%{box-shadow:0 2px 8px rgba(168,85,247,0.5)}
+  50%{box-shadow:0 2px 16px rgba(168,85,247,0.9),0 0 20px rgba(192,132,252,0.5)}
+}
+
+.b-blue{background:rgba(74,126,199,0.15);color:#6b98d8}
+.b-green{background:rgba(63,178,127,0.15);color:#5fc89a}
+.b-orange{background:rgba(217,164,65,0.15);color:#e8bb6b}
+.b-red{background:rgba(214,96,96,0.15);color:#e88484}
+.b-gray{background:var(--bg4);color:var(--text2)}
+.b-purple{background:rgba(139,109,199,0.15);color:#a890d4}
+
+/* Cards premium */
+.card{
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  position:relative;
+  transition:all 0.3s;
+}
+.card:hover{border-color:var(--border2)}
+
+/* Avatar avec ring animé pour VIP */
+.client-avatar{
+  width:42px;height:42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#3a5a8a,#4a7ec7);
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-weight:700;font-size:15px;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+  position:relative;
+}
+.client-avatar.vip{
+  background:linear-gradient(135deg,#a855f7,#7c3aed);
+  box-shadow:0 0 0 2px rgba(168,85,247,0.3),0 4px 16px rgba(168,85,247,0.5);
+  animation:vip-ring 3s linear infinite;
+}
+.client-avatar.gold{
+  background:linear-gradient(135deg,#f4d06f,#a67d1e);
+  box-shadow:0 0 0 2px rgba(244,208,111,0.3),0 4px 16px rgba(212,168,58,0.5);
+  color:#1a1208;
+  text-shadow:0 1px 0 rgba(255,255,255,0.3);
+}
+@keyframes vip-ring{
+  0%{box-shadow:0 0 0 2px rgba(168,85,247,0.3),0 4px 16px rgba(168,85,247,0.5)}
+  50%{box-shadow:0 0 0 4px rgba(168,85,247,0.5),0 4px 24px rgba(192,132,252,0.7)}
+  100%{box-shadow:0 0 0 2px rgba(168,85,247,0.3),0 4px 16px rgba(168,85,247,0.5)}
+}
+
+/* Segments avec flash actif */
+.seg{padding:7px 12px;background:transparent;border:1px solid transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;border-radius:6px;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s}
+.seg:hover{background:var(--bg3);color:var(--text)}
+.seg.active{
+  background:linear-gradient(135deg,rgba(74,126,199,0.25) 0%,rgba(46,90,154,0.15) 100%);
+  color:var(--accent2);
+  border-color:var(--accent);
+  box-shadow:0 2px 8px rgba(74,126,199,0.2);
+}
+.seg-count{background:var(--bg4);color:var(--text2);font-size:10px;padding:1px 5px;border-radius:8px;font-weight:700}
+.seg.active .seg-count{background:var(--accent);color:white;box-shadow:0 0 8px rgba(74,126,199,0.5)}
+
+/* Client card avec hover lift */
+.client-card{
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);
+  border:1px solid var(--border);
+  border-radius:10px;padding:14px;
+  display:flex;gap:12px;align-items:center;
+  transition:all 0.3s;cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.client-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(74,126,199,0.05),transparent);
+  transition:left 0.6s;
+}
+.client-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.3),0 0 0 1px var(--accent);
+}
+.client-card:hover::before{left:100%}
+.client-info{flex:1;min-width:0}
+.client-name{font-weight:600;font-size:14px}
+.client-sub{font-size:11px;color:var(--text3);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.client-stat{text-align:right}
+.client-stat-val{font-family:'Sora';font-weight:700;font-size:15px}
+.client-stat-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px}
+
+/* Wizard step premium */
+.wiz-step-circle{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:var(--bg4);
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora';font-weight:700;font-size:14px;color:var(--text3);
+  transition:all 0.3s;flex-shrink:0;
+}
+.wiz-step.active .wiz-step-circle{
+  background:linear-gradient(135deg,#4a7ec7 0%,#2e5a9a 100%);
+  border-color:#5a8ed7;color:white;
+  box-shadow:0 0 0 4px var(--accent-soft),0 4px 12px rgba(74,126,199,0.4);
+  animation:wiz-pulse 2s ease-in-out infinite;
+}
+@keyframes wiz-pulse{
+  0%,100%{box-shadow:0 0 0 4px var(--accent-soft),0 4px 12px rgba(74,126,199,0.4)}
+  50%{box-shadow:0 0 0 8px rgba(74,126,199,0.1),0 4px 20px rgba(74,126,199,0.6)}
+}
+.wiz-step.done .wiz-step-circle{
+  background:linear-gradient(135deg,#4ade80,#22c55e);
+  border-color:#4ade80;color:white;
+  box-shadow:0 2px 8px rgba(63,178,127,0.4);
+}
+.wiz-connector.filled{
+  background:linear-gradient(90deg,var(--accent),#4ade80);
+  box-shadow:0 0 6px rgba(74,126,199,0.4);
+}
+
+/* Wizard choice cards */
+.wiz-choice-card{
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);
+  border:2px solid var(--border2);
+  border-radius:10px;padding:14px;cursor:pointer;
+  transition:all 0.3s;display:flex;gap:12px;align-items:center;
+}
+.wiz-choice-card:hover{border-color:var(--accent2);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.wiz-choice-card.selected{
+  background:linear-gradient(135deg,rgba(74,126,199,0.15) 0%,rgba(74,126,199,0.05) 100%);
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(74,126,199,0.15),0 4px 16px rgba(74,126,199,0.3);
+}
+.wiz-pref-card{
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);
+  border:2px solid var(--border2);
+  border-radius:10px;padding:14px;cursor:pointer;
+  transition:all 0.3s;text-align:center;
+}
+.wiz-pref-card:hover{border-color:var(--accent2);transform:translateY(-2px)}
+.wiz-pref-card.selected{
+  background:linear-gradient(135deg,rgba(74,126,199,0.15) 0%,rgba(74,126,199,0.05) 100%);
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(74,126,199,0.15);
+}
+
+/* Brand logo plus premium */
+.brand-logo{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,#4a7ec7 0%,#2e5a9a 100%);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(74,126,199,0.4),inset 0 1px 0 rgba(255,255,255,0.2);
+  color:white;font-family:'Sora';font-weight:700;font-size:17px;
+  text-shadow:0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Nav items premium */
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(74,126,199,0.2) 0%,rgba(74,126,199,0.05) 100%);
+  color:var(--accent2);
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+
+/* Toast premium */
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);
+  border:1px solid var(--accent);
+  padding:12px 18px;border-radius:8px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5),0 0 0 1px rgba(74,126,199,0.3);
+  z-index:2000;font-size:13px;font-weight:600;
+  animation:toast-in 0.3s ease-out;
+}
+@keyframes toast-in{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Chart bars animées */
+.chart-bar{
+  width:100%;
+  background:linear-gradient(180deg,#6b98d8 0%,#4a7ec7 50%,#2e5a9a 100%);
+  border-radius:4px 4px 0 0;min-height:2px;
+  box-shadow:0 -2px 8px rgba(74,126,199,0.3);
+  transition:all 0.3s;
+}
+.chart-bar:hover{
+  background:linear-gradient(180deg,#86b4e8 0%,#5a8ed7 50%,#3e70b8 100%);
+  transform:scaleY(1.05);
+}
+
+/* Kanban cards avec effet hover premium */
+.kan-card{
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);
+  border:1px solid var(--border2);
+  border-radius:8px;padding:10px;cursor:pointer;
+  transition:all 0.2s;
+  position:relative;
+}
+.kan-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.3),0 0 0 1px var(--accent);
+}
+
+/* Topbar actions button avec flash */
+.topbar .btn-primary{
+  position:relative;
+  padding:9px 16px;
+}
+
+/* Accent-soft shimmer pour total */
+.total-shimmer{
+  background:linear-gradient(135deg,rgba(74,126,199,0.15) 0%,rgba(74,126,199,0.05) 50%,rgba(74,126,199,0.15) 100%);
+  background-size:200% 100%;
+  animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%,100%{background-position:0% 0%}
+  50%{background-position:100% 0%}
+}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);padding:10px 12px;font-weight:600;border-bottom:1px solid var(--border)}
+.tbl td{padding:12px;border-bottom:1px solid var(--border);font-size:13px}
+.tbl tr:hover td{background:var(--bg3)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:3px;font-weight:600;letter-spacing:0.3px}
+.b-blue{background:rgba(74,126,199,0.15);color:#6b98d8}
+.b-green{background:rgba(63,178,127,0.15);color:#5fc89a}
+.b-orange{background:rgba(217,164,65,0.15);color:#e8bb6b}
+.b-red{background:rgba(214,96,96,0.15);color:#e88484}
+.b-gray{background:var(--bg4);color:var(--text2)}
+.b-purple{background:rgba(139,109,199,0.15);color:#a890d4}
+
+.form-row{display:flex;gap:12px;margin-bottom:12px}
+.form-field{flex:1;display:flex;flex-direction:column;gap:5px}
+.form-field label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;font-weight:600}
+.form-field input,.form-field select,.form-field textarea{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px 10px;border-radius:var(--radius);font-size:13px;font-family:inherit;outline:none}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--accent)}
+.form-field textarea{resize:vertical;min-height:70px}
+
+.kanban{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;height:calc(100vh - 160px)}
+.kan-col{background:var(--bg2);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.kan-head{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.kan-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px}
+.kan-count{background:var(--bg4);color:var(--text2);font-size:11px;padding:2px 7px;border-radius:10px;font-weight:600}
+.kan-body{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.kan-card{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:10px;cursor:pointer;transition:all 0.15s}
+.kan-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.kan-card-id{font-family:'Sora';font-size:11px;color:var(--accent2);font-weight:600}
+.kan-card-title{font-size:13px;font-weight:500;margin:4px 0}
+
+.modal-bg{position:fixed;inset:0;background:rgba(8,10,14,0.75);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;width:90%;max-width:640px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.modal-large{max-width:900px}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.modal-title{font-family:'Sora';font-size:18px;font-weight:600}
+.modal-sub{font-size:12px;color:var(--text3);margin-top:3px}
+
+.search{background:var(--bg3);border:1px solid var(--border);padding:7px 12px;border-radius:var(--radius);color:var(--text);font-size:13px;width:280px;outline:none;font-family:inherit}
+.search:focus{border-color:var(--accent)}
+
+.client-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;gap:12px;align-items:center;transition:all 0.15s;cursor:pointer}
+.client-card:hover{border-color:var(--accent)}
+.client-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#3a5a8a,#4a7ec7);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:15px;flex-shrink:0}
+.client-info{flex:1;min-width:0}
+.client-name{font-weight:600;font-size:14px}
+.client-sub{font-size:11px;color:var(--text3);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.client-stat{text-align:right}
+.client-stat-val{font-family:'Sora';font-weight:600;font-size:14px}
+.client-stat-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px}
+
+.seg-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;padding:4px;background:var(--bg2);border:1px solid var(--border);border-radius:8px}
+.seg{padding:7px 12px;background:transparent;border:1px solid transparent;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;border-radius:5px;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s}
+.seg:hover{background:var(--bg3);color:var(--text)}
+.seg.active{background:var(--accent-soft);color:var(--accent2);border-color:var(--accent)}
+.seg-count{background:var(--bg4);color:var(--text2);font-size:10px;padding:1px 5px;border-radius:8px;font-weight:600}
+.seg.active .seg-count{background:var(--accent);color:white}
+
+.filter-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding:12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px}
+.filter-label{font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);font-weight:600}
+.filter-select{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:5px 10px;border-radius:4px;font-size:12px;font-family:inherit;outline:none}
+
+.wiz-steps{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:24px;padding:14px 8px;background:var(--bg3);border-radius:10px;border:1px solid var(--border)}
+.wiz-step{display:flex;align-items:center;gap:10px;padding:0 14px;opacity:0.45;transition:all 0.25s}
+.wiz-step.active{opacity:1}
+.wiz-step.done{opacity:0.85}
+.wiz-step-circle{width:32px;height:32px;border-radius:50%;background:var(--bg4);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:700;font-size:13px;color:var(--text3);transition:all 0.25s;flex-shrink:0}
+.wiz-step.active .wiz-step-circle{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 0 0 4px var(--accent-soft)}
+.wiz-step.done .wiz-step-circle{background:var(--ok);border-color:var(--ok);color:white}
+.wiz-step-label{font-size:12px;font-weight:600}
+.wiz-step-sub{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px}
+.wiz-connector{width:28px;height:2px;background:var(--border2);flex-shrink:0}
+.wiz-connector.filled{background:var(--accent)}
+.wiz-title{font-family:'Sora';font-size:17px;font-weight:600;margin-bottom:4px}
+.wiz-desc{font-size:12px;color:var(--text3);margin-bottom:18px}
+.wiz-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.wiz-choice-card{background:var(--bg3);border:2px solid var(--border2);border-radius:8px;padding:14px;cursor:pointer;transition:all 0.2s;display:flex;gap:12px;align-items:center}
+.wiz-choice-card:hover{border-color:var(--accent2)}
+.wiz-choice-card.selected{background:var(--accent-soft);border-color:var(--accent)}
+.wiz-pref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wiz-pref-card{background:var(--bg3);border:2px solid var(--border2);border-radius:8px;padding:14px;cursor:pointer;transition:all 0.2s;text-align:center}
+.wiz-pref-card:hover{border-color:var(--accent2)}
+.wiz-pref-card.selected{background:var(--accent-soft);border-color:var(--accent)}
+.wiz-pref-icon{font-size:22px;margin-bottom:6px}
+.wiz-pref-title{font-weight:600;font-size:13px;margin-bottom:2px}
+.wiz-pref-desc{font-size:10px;color:var(--text3)}
+.wiz-check{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.wiz-check.checked{background:var(--accent-soft);border-color:var(--accent)}
+.wiz-check-box{width:20px;height:20px;border-radius:4px;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wiz-check.checked .wiz-check-box{background:var(--accent);border-color:var(--accent)}
+.wiz-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.wiz-progress{flex:1;max-width:180px;margin:0 14px}
+.wiz-progress-bar{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.wiz-progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s}
+
+.cli-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto}
+.cli-tab{padding:10px 16px;background:transparent;border:none;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;white-space:nowrap}
+.cli-tab.active{color:var(--accent2);border-bottom-color:var(--accent)}
+
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:140px;padding:8px 0}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.chart-bar{width:100%;background:linear-gradient(180deg,var(--accent) 0%,#2e5a9a 100%);border-radius:3px 3px 0 0;min-height:2px}
+.chart-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+
+.dup-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:10px}
+.dup-client{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:12px}
+.dup-vs{width:32px;height:32px;border-radius:50%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text3)}
+
+.page{display:none}
+.page.active{display:block}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--accent);padding:12px 18px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:2000;font-size:13px;font-weight:500}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div>
+        <div class="brand-name">PressingPro</div>
+        <div class="brand-sub">Gestion pressing</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-group-title">Operations</div>
+        <div class="nav-item active" data-page="dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg><span>Tableau de bord</span></div>
+        <div class="nav-item" data-page="depot"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg><span>Nouveau depot</span></div>
+        <div class="nav-item" data-page="production"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg><span>Production</span><span class="nav-badge" id="nav-prod">0</span></div>
+        <div class="nav-item" data-page="retrait"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Retrait</span><span class="nav-badge" id="nav-ret">0</span></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Gestion</div>
+        <div class="nav-item" data-page="clients"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span>Clients</span></div>
+        <div class="nav-item" data-page="tarifs"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg><span>Tarification</span></div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Analyse</div>
+        <div class="nav-item" data-page="rappels"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Rappels auto</span><span class="nav-badge" id="nav-rappels">0</span></div>
+        <div class="nav-item" data-page="doublons"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg><span>Doublons</span><span class="nav-badge" id="nav-doublons">0</span></div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">RM</div>
+      <div><div style="font-size:13px;font-weight:500">Romu</div><div style="font-size:11px;color:var(--text3)">Administrateur</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="pg-title">Tableau de bord</div>
+        <div class="topbar-sub" id="pg-sub">Vue d ensemble</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold" onclick="nav('depot')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"/></svg>Nouveau depot</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-box"></div>
+</div>
+
+<script>
+const DB_KEY='pp_clean_1';
+
+const LOYALTY_LEVELS=[
+  {name:'Bronze',min:0,color:'#cd7f32',remise:0},
+  {name:'Argent',min:200,color:'#b8b8b8',remise:5},
+  {name:'Or',min:500,color:'#d4a83a',remise:8},
+  {name:'VIP',min:1000,color:'#9b59b6',remise:12}
+];
+
+function getLoyalty(points){
+  let lvl=LOYALTY_LEVELS[0];
+  for(let i=0;i<LOYALTY_LEVELS.length;i++){if(points>=LOYALTY_LEVELS[i].min)lvl=LOYALTY_LEVELS[i]}
+  const idx=LOYALTY_LEVELS.indexOf(lvl);
+  const next=LOYALTY_LEVELS[idx+1]||null;
+  return {level:lvl,next:next,toNext:next?next.min-points:0};
+}
+
+const DEFAULT_DB={
+  tarifs:[
+    {id:'t1',nom:'Chemise',cat:'Homme',prix:4.50,duree:48},
+    {id:'t2',nom:'Pantalon',cat:'Homme',prix:6.00,duree:48},
+    {id:'t3',nom:'Costume 2 pieces',cat:'Homme',prix:14.00,duree:72},
+    {id:'t4',nom:'Veste',cat:'Homme',prix:9.00,duree:48},
+    {id:'t6',nom:'Robe simple',cat:'Femme',prix:8.00,duree:48},
+    {id:'t7',nom:'Robe de soiree',cat:'Femme',prix:18.00,duree:96},
+    {id:'t8',nom:'Jupe',cat:'Femme',prix:5.50,duree:48},
+    {id:'t10',nom:'Tailleur',cat:'Femme',prix:15.00,duree:72},
+    {id:'t11',nom:'Manteau',cat:'Textile',prix:14.00,duree:72},
+    {id:'t12',nom:'Doudoune',cat:'Textile',prix:18.00,duree:96},
+    {id:'t13',nom:'Blouson cuir',cat:'Cuir',prix:45.00,duree:168},
+    {id:'t15',nom:'Couette 1 pers.',cat:'Maison',prix:22.00,duree:96},
+    {id:'t17',nom:'Drap',cat:'Maison',prix:8.00,duree:72},
+    {id:'t20',nom:'Nappe',cat:'Maison',prix:9.00,duree:72}
+  ],
+  clients:[
+    {id:'c1',type:'part',nom:'Martin',prenom:'Sophie',tel:'06 12 34 56 78',email:'s.martin@mail.fr',adresse:'12 rue de la Republique',cp:'73000',ville:'Chambery',dateNaiss:'1985-06-14',prefLavage:'eco',allergies:'Parfum fort',notes:'Preferences livraison matin',marketing:true,visites:12,ca:485,points:485,lastVisit:'2026-04-15'},
+    {id:'c2',type:'part',nom:'Durand',prenom:'Jean-Pierre',tel:'06 23 45 67 89',email:'jp.durand@mail.fr',adresse:'5 avenue des Ducs',cp:'73000',ville:'Chambery',dateNaiss:'1972-03-22',prefLavage:'standard',allergies:'',notes:'',marketing:false,visites:8,ca:312,points:312,lastVisit:'2026-04-10'},
+    {id:'c3',type:'part',nom:'Bernard',prenom:'Marie',tel:'06 34 56 78 90',email:'m.bernard@mail.fr',adresse:'28 bd de la Colonne',cp:'73100',ville:'Aix-les-Bains',dateNaiss:'1990-11-08',prefLavage:'eco',allergies:'Lessive classique',notes:'',marketing:true,visites:5,ca:178,points:178,lastVisit:'2026-04-02'},
+    {id:'c5',type:'part',nom:'Petit',prenom:'Camille',tel:'06 56 78 90 12',email:'c.petit@mail.fr',adresse:'42 rue de Boigne',cp:'73000',ville:'Chambery',dateNaiss:'1982-01-17',prefLavage:'premium',allergies:'',notes:'Cliente reguliere',marketing:true,visites:15,ca:620,points:620,lastVisit:'2026-04-17'},
+    {id:'c7',type:'part',nom:'Lambert',prenom:'Isabelle',tel:'06 78 90 12 34',email:'i.lambert@mail.fr',adresse:'9 rue Saint-Real',cp:'73000',ville:'Chambery',dateNaiss:'1978-04-11',prefLavage:'premium',allergies:'',notes:'VIP depuis 2018',marketing:true,visites:22,ca:890,points:890,lastVisit:'2026-04-16'},
+    {id:'c9',type:'part',nom:'Garcia',prenom:'Elena',tel:'06 90 12 34 56',email:'e.garcia@mail.fr',adresse:'6 rue du Senat',cp:'73000',ville:'Chambery',dateNaiss:'1992-08-19',prefLavage:'eco',allergies:'Assouplissant',notes:'',marketing:true,visites:9,ca:356,points:356,lastVisit:'2026-04-12'},
+    {id:'c11',type:'part',nom:'Fournier',prenom:'Claire',tel:'06 11 22 33 44',email:'c.fournier@mail.fr',adresse:'33 rue Juiverie',cp:'73000',ville:'Chambery',dateNaiss:'1980-05-12',prefLavage:'premium',allergies:'',notes:'',marketing:true,visites:11,ca:412,points:412,lastVisit:'2026-04-14'},
+    {id:'c13',type:'part',nom:'Mercier',prenom:'Sylvie',tel:'06 33 44 55 66',email:'s.mercier@mail.fr',adresse:'7 chemin du Parc',cp:'73190',ville:'Challes-les-Eaux',dateNaiss:'1975-09-21',prefLavage:'premium',allergies:'',notes:'Tailleurs delicats',marketing:true,visites:14,ca:567,points:567,lastVisit:'2026-04-16'},
+    {id:'c15',type:'part',nom:'Robin',prenom:'Cecile',tel:'06 55 66 77 88',email:'c.robin@mail.fr',adresse:'11 rue Derriere-les-Murs',cp:'73000',ville:'Chambery',dateNaiss:'1983-07-14',prefLavage:'standard',allergies:'',notes:'',marketing:true,visites:7,ca:267,points:267,lastVisit:'2026-04-11'},
+    {id:'b1',type:'b2b',nom:'Hotel des Alpes',prenom:'',tel:'04 79 12 34 56',email:'reservations@hoteldesalpes.fr',adresse:'2 avenue Gare',cp:'73000',ville:'Chambery',dateNaiss:'',prefLavage:'premium',allergies:'',notes:'Contact Mme Lebrun',marketing:false,visites:48,ca:14560,points:0,lastVisit:'2026-04-17',contact:'Mme Lebrun',freq:'2x/semaine',tarifB2B:-15},
+    {id:'b2',type:'b2b',nom:'Restaurant Le Carre',prenom:'',tel:'04 79 23 45 67',email:'contact@lecarre.fr',adresse:'5 place Saint-Leger',cp:'73000',ville:'Chambery',dateNaiss:'',prefLavage:'standard',allergies:'',notes:'',marketing:false,visites:52,ca:8940,points:0,lastVisit:'2026-04-16',contact:'M. Dupont',freq:'Hebdo',tarifB2B:-12}
+  ],
+  tickets:[],
+  counter:1247,
+  rappelsTraites:[]
+};
+
+let DB = JSON.parse(localStorage.getItem(DB_KEY)||'null');
+if(!DB){
+  DB = JSON.parse(JSON.stringify(DEFAULT_DB));
+  const today = new Date();
+  const demo = [
+    {cid:'c1',arts:[{tId:'t1',qte:3,opt:''},{tId:'t2',qte:2,opt:''}],st:'lavage',d:1},
+    {cid:'c5',arts:[{tId:'t3',qte:1,opt:''}],st:'repassage',d:2},
+    {cid:'b1',arts:[{tId:'t17',qte:24,opt:''}],st:'sechage',d:1},
+    {cid:'c7',arts:[{tId:'t11',qte:1,opt:''}],st:'emballage',d:2},
+    {cid:'c2',arts:[{tId:'t1',qte:5,opt:''}],st:'pret',d:3},
+    {cid:'c9',arts:[{tId:'t13',qte:1,opt:''}],st:'reception',d:0},
+    {cid:'c11',arts:[{tId:'t7',qte:1,opt:''}],st:'pret',d:4},
+    {cid:'c13',arts:[{tId:'t15',qte:1,opt:''}],st:'sechage',d:1}
+  ];
+  demo.forEach(function(x){
+    const cli = DB.clients.find(function(c){return c.id===x.cid});
+    const total = x.arts.reduce(function(s,a){const t=DB.tarifs.find(function(tr){return tr.id===a.tId});return s+t.prix*a.qte},0);
+    const date = new Date(today);
+    date.setDate(date.getDate()-x.d);
+    DB.tickets.push({
+      id:'T'+(DB.counter++),
+      clientId:x.cid,
+      clientNom:cli.prenom?cli.prenom+' '+cli.nom:cli.nom,
+      articles:x.arts,
+      status:x.st,
+      paid:false,
+      total:total,
+      dateDepot:date.toISOString(),
+      datePrevu:new Date(date.getTime()+48*3600000).toISOString()
+    });
+  });
+  save();
+}
+
+function save(){localStorage.setItem(DB_KEY,JSON.stringify(DB))}
+function uid(){return 'x'+Date.now()+Math.random().toString(36).slice(2,6)}
+function fmtEur(n){return (n||0).toFixed(2).replace('.',',')+' EUR'}
+function fmtDate(d){return new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function fmtDateTime(d){const dt=new Date(d);return dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function daysSince(d){return Math.floor((Date.now()-new Date(d).getTime())/86400000)}
+
+const STATUS_LABEL={reception:'Reception',lavage:'Lavage',sechage:'Sechage',repassage:'Repassage',emballage:'Emballage',pret:'Pret'};
+const STATUS_ORDER=['reception','lavage','sechage','repassage','emballage','pret'];
+const STATUS_COLOR={reception:'b-gray',lavage:'b-blue',sechage:'b-purple',repassage:'b-orange',emballage:'b-blue',pret:'b-green'};
+
+function toast(msg){
+  const t=document.createElement('div');
+  t.className='toast';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(function(){t.style.opacity='0';t.style.transition='opacity 0.3s';setTimeout(function(){t.remove()},300)},2500);
+}
+
+function openModal(html,large){
+  const box=document.getElementById('modal-box');
+  box.className='modal'+(large?' modal-large':'');
+  box.innerHTML=html;
+  document.getElementById('modal-bg').classList.add('show');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('show')}
+
+function nav(page){
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
+  const item = document.querySelector('[data-page="'+page+'"]');
+  if(item) item.classList.add('active');
+  render(page);
+}
+
+function render(page){
+  const titles={
+    dashboard:['Tableau de bord','Vue d ensemble'],
+    depot:['Nouveau depot','Creer un ticket'],
+    production:['Production','Suivi kanban'],
+    retrait:['Retrait','Commandes pretes'],
+    clients:['Clients','Base clients'],
+    tarifs:['Tarification','Grille complete'],
+    rappels:['Rappels auto','Relances intelligentes'],
+    doublons:['Doublons','Nettoyage base']
+  };
+  document.getElementById('pg-title').textContent = titles[page][0];
+  document.getElementById('pg-sub').textContent = titles[page][1];
+  
+  const fns = {dashboard:rDashboard,depot:rDepot,production:rProduction,retrait:rRetrait,clients:rClients,tarifs:rTarifs,rappels:rRappels,doublons:rDoublons};
+  const fn = fns[page] || rDashboard;
+  document.getElementById('content').innerHTML = fn();
+  updateBadges();
+}
+
+function updateBadges(){
+  document.getElementById('nav-prod').textContent = DB.tickets.filter(function(t){return t.status!=='pret'&&t.status!=='retire'}).length;
+  document.getElementById('nav-ret').textContent = DB.tickets.filter(function(t){return t.status==='pret'}).length;
+  document.getElementById('nav-rappels').textContent = computeRappels().length;
+  document.getElementById('nav-doublons').textContent = findDuplicates().length;
+}
+
+function rDashboard(){
+  const today = new Date();today.setHours(0,0,0,0);
+  const week = new Date(today);week.setDate(week.getDate()-7);
+  const todayT = DB.tickets.filter(function(t){return new Date(t.dateDepot)>=today});
+  const weekT = DB.tickets.filter(function(t){return new Date(t.dateDepot)>=week});
+  const caToday = todayT.reduce(function(s,t){return s+t.total},0);
+  const inProd = DB.tickets.filter(function(t){return t.status!=='pret'&&t.status!=='retire'}).length;
+  const ready = DB.tickets.filter(function(t){return t.status==='pret'}).length;
+  
+  let html = '<div class="grid grid-4" style="margin-bottom:18px">';
+  html += '<div class="kpi kpi-gold"><div class="kpi-label">CA du jour</div><div class="kpi-value">'+fmtEur(caToday)+'</div><div class="kpi-sub">'+todayT.length+' tickets</div></div>';
+  html += '<div class="kpi"><div class="kpi-label">En production</div><div class="kpi-value">'+inProd+'</div></div>';
+  html += '<div class="kpi"><div class="kpi-label">Prets</div><div class="kpi-value">'+ready+'</div></div>';
+  html += '<div class="kpi kpi-gold"><div class="kpi-label">CA 7 jours</div><div class="kpi-value">'+fmtEur(weekT.reduce(function(s,t){return s+t.total},0))+'</div></div>';
+  html += '</div>';
+  
+  const recent = DB.tickets.slice().sort(function(a,b){return new Date(b.dateDepot)-new Date(a.dateDepot)}).slice(0,8);
+  html += '<div class="card"><div class="card-title">Activite recente</div>';
+  html += '<table class="tbl"><thead><tr><th>Ticket</th><th>Client</th><th>Articles</th><th>Statut</th><th>Date</th><th style="text-align:right">Total</th></tr></thead><tbody>';
+  recent.forEach(function(t){
+    html += '<tr style="cursor:pointer" onclick="viewTicket(\''+t.id+'\')"><td style="font-family:Sora;color:var(--accent2);font-weight:600">'+t.id+'</td><td>'+t.clientNom+'</td><td>'+t.articles.reduce(function(s,a){return s+a.qte},0)+' art.</td><td><span class="badge '+STATUS_COLOR[t.status]+'">'+STATUS_LABEL[t.status]+'</span></td><td>'+fmtDateTime(t.dateDepot)+'</td><td style="text-align:right;font-weight:600">'+fmtEur(t.total)+'</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+
+// DEPOT
+let depotState={clientId:null,articles:[]};
+
+function rDepot(){
+  depotState={clientId:null,articles:[]};
+  setTimeout(function(){depotRender()},0);
+  return '<div id="depot-wrap"></div>';
+}
+
+function depotRender(){
+  const client = DB.clients.find(function(c){return c.id===depotState.clientId});
+  let total = 0;
+  depotState.articles.forEach(function(a){
+    const t = DB.tarifs.find(function(x){return x.id===a.tId});
+    if(t) total += t.prix * a.qte;
+  });
+  const loy = client && client.type==='part' ? getLoyalty(client.points||client.ca||0) : null;
+  const remiseB2B = client && client.type==='b2b' ? client.tarifB2B||0 : 0;
+  const remiseFid = loy ? -loy.level.remise : 0;
+  const totalNet = total * (1+(remiseB2B+remiseFid)/100);
+  
+  let html = '<div class="grid grid-2">';
+  // CLIENT
+  html += '<div class="card"><div class="card-title">1. Client'+(client?' <button class="btn btn-sm btn-ghost" onclick="depotChangeClient()">Changer</button>':'')+'</div>';
+  if(!client){
+    html += '<div class="form-row"><div class="form-field"><label>Rechercher</label><input type="text" id="cli-search" placeholder="Nom, tel..." oninput="depotSearchClient(this.value)"><div id="cli-results"></div></div></div>';
+    html += '<button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="depotNewClient()">+ Nouveau client</button>';
+  } else {
+    html += '<div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg3);border-radius:6px"><div class="client-avatar">'+(client.prenom||client.nom)[0]+client.nom[0]+'</div><div style="flex:1"><div style="font-weight:600">'+(client.prenom?client.prenom+' '+client.nom:client.nom)+'</div><div style="font-size:12px;color:var(--text3)">'+client.tel+'</div>'+(loy?'<span class="badge" style="background:'+loy.level.color+'22;color:'+loy.level.color+';font-size:10px;margin-top:4px">'+loy.level.name+(loy.level.remise?' -'+loy.level.remise+'%':'')+'</span>':'')+(client.type==='b2b'?'<span class="badge b-purple" style="margin-top:4px">B2B '+client.tarifB2B+'%</span>':'')+'</div></div>';
+  }
+  html += '</div>';
+  
+  // SUMMARY
+  html += '<div class="card"><div class="card-title">Recapitulatif</div>';
+  html += '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span style="color:var(--text2)">Articles</span><span>'+depotState.articles.reduce(function(s,a){return s+a.qte},0)+'</span></div>';
+  html += '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span style="color:var(--text2)">Sous-total</span><span>'+fmtEur(total)+'</span></div>';
+  if(remiseB2B) html += '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--warn)"><span>Remise B2B ('+remiseB2B+'%)</span><span>'+fmtEur(total*remiseB2B/100)+'</span></div>';
+  if(remiseFid) html += '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:'+loy.level.color+'"><span>Fidelite '+loy.level.name+' ('+remiseFid+'%)</span><span>'+fmtEur(total*remiseFid/100)+'</span></div>';
+  html += '<div class="total-shimmer" style="padding:16px;border:2px solid var(--accent);border-radius:8px;display:flex;justify-content:space-between;margin-top:12px;box-shadow:0 4px 20px rgba(74,126,199,0.3)"><span style="text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:1px">TOTAL</span><span style="font-family:Sora;font-size:24px;font-weight:700;color:var(--accent2);text-shadow:0 0 12px rgba(107,152,216,0.5)">'+fmtEur(totalNet)+'</span></div>';
+  const disabled = (!client||depotState.articles.length===0);
+  html += '<button class="btn btn-success btn-flash" style="width:100%;margin-top:12px;padding:14px;justify-content:center;font-size:14px" '+(disabled?'disabled style="opacity:0.4;animation:none" onclick="return false"':'')+' onclick="depotValidate()">VALIDER LE DEPOT</button>';
+  html += '</div></div>';
+  
+  // ARTICLES
+  html += '<div class="card" style="margin-top:18px"><div class="card-title">2. Articles <button class="btn btn-sm btn-primary" onclick="depotAddArticle()">+ Ajouter</button></div>';
+  if(depotState.articles.length===0){
+    html += '<div style="text-align:center;padding:30px;color:var(--text3)">Aucun article</div>';
+  } else {
+    depotState.articles.forEach(function(a,i){
+      const t = DB.tarifs.find(function(x){return x.id===a.tId});
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr 80px 80px 32px;gap:8px;align-items:center;padding:8px;background:var(--bg3);border-radius:5px;margin-bottom:6px">';
+      html += '<div><div style="font-weight:500;font-size:13px">'+(t?t.nom:'?')+'</div><div style="font-size:11px;color:var(--text3)">'+(t?t.cat:'')+'</div></div>';
+      html += '<select onchange="depotUpdArt('+i+',\'opt\',this.value)" style="background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:6px;border-radius:4px;font-size:12px"><option value="" '+(a.opt===''?'selected':'')+'>Standard</option><option value="detach" '+(a.opt==='detach'?'selected':'')+'>Detachage</option><option value="urgent" '+(a.opt==='urgent'?'selected':'')+'>Urgent</option></select>';
+      html += '<input type="number" min="1" value="'+a.qte+'" onchange="depotUpdArt('+i+',\'qte\',parseInt(this.value)||1)" style="background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:6px;border-radius:4px;text-align:center">';
+      html += '<div style="text-align:right;font-weight:600">'+fmtEur(t?t.prix*a.qte:0)+'</div>';
+      html += '<button class="btn btn-icon btn-ghost" onclick="depotRemArt('+i+')">x</button>';
+      html += '</div>';
+    });
+  }
+  html += '</div>';
+  
+  document.getElementById('depot-wrap').innerHTML = html;
+}
+
+function depotSearchClient(q){
+  if(!q || q.length<2){document.getElementById('cli-results').innerHTML='';return}
+  const ql = q.toLowerCase();
+  const results = DB.clients.filter(function(c){
+    return c.nom.toLowerCase().indexOf(ql)>-1 || (c.prenom||'').toLowerCase().indexOf(ql)>-1 || c.tel.indexOf(q)>-1;
+  }).slice(0,5);
+  let html = '';
+  results.forEach(function(c){
+    html += '<div style="padding:8px 10px;background:var(--bg3);margin-top:4px;border-radius:4px;cursor:pointer" onclick="depotPickClient(\''+c.id+'\')"><div style="font-size:13px;font-weight:500">'+(c.prenom?c.prenom+' '+c.nom:c.nom)+'</div><div style="font-size:11px;color:var(--text3)">'+c.tel+'</div></div>';
+  });
+  document.getElementById('cli-results').innerHTML = html;
+}
+function depotPickClient(id){depotState.clientId=id;depotRender()}
+function depotChangeClient(){depotState.clientId=null;depotRender()}
+
+function depotAddArticle(){
+  const byCat={};
+  DB.tarifs.forEach(function(t){
+    if(!byCat[t.cat]) byCat[t.cat]=[];
+    byCat[t.cat].push(t);
+  });
+  let html = '<div class="modal-head"><div><div class="modal-title">Ajouter un article</div></div><button class="btn btn-icon btn-ghost" onclick="closeModal()">x</button></div>';
+  Object.keys(byCat).forEach(function(cat){
+    html += '<div style="margin-bottom:14px"><div style="font-size:11px;text-transform:uppercase;color:var(--text3);font-weight:600;margin-bottom:6px">'+cat+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">';
+    byCat[cat].forEach(function(t){
+      html += '<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:10px;cursor:pointer" onclick="depotPickArt(\''+t.id+'\')"><div style="font-size:13px;font-weight:500">'+t.nom+'</div><div style="font-size:12px;color:var(--accent2);font-family:Sora;font-weight:600;margin-top:2px">'+fmtEur(t.prix)+'</div></div>';
+    });
+    html += '</div></div>';
+  });
+  openModal(html, true);
+}
+function depotPickArt(tId){depotState.articles.push({tId:tId,qte:1,opt:''});closeModal();depotRender()}
+function depotUpdArt(i,k,v){depotState.articles[i][k]=v;depotRender()}
+function depotRemArt(i){depotState.articles.splice(i,1);depotRender()}
+
+function depotValidate(){
+  const client = DB.clients.find(function(c){return c.id===depotState.clientId});
+  if(!client||depotState.articles.length===0) return;
+  let total = 0;
+  depotState.articles.forEach(function(a){
+    const t = DB.tarifs.find(function(x){return x.id===a.tId});
+    if(t) total += t.prix*a.qte;
+  });
+  const loy = client.type==='part'?getLoyalty(client.points||client.ca||0):null;
+  const remiseB2B = client.type==='b2b'?client.tarifB2B||0:0;
+  const remiseFid = loy?-loy.level.remise:0;
+  const totalNet = total*(1+(remiseB2B+remiseFid)/100);
+  let maxDuree = 0;
+  depotState.articles.forEach(function(a){
+    const t = DB.tarifs.find(function(x){return x.id===a.tId});
+    if(t && t.duree>maxDuree) maxDuree=t.duree;
+  });
+  const ticket = {
+    id:'T'+(DB.counter++),
+    clientId:client.id,
+    clientNom:client.prenom?client.prenom+' '+client.nom:client.nom,
+    articles:depotState.articles.slice(),
+    status:'reception',
+    paid:false,
+    total:totalNet,
+    dateDepot:new Date().toISOString(),
+    datePrevu:new Date(Date.now()+maxDuree*3600000).toISOString()
+  };
+  DB.tickets.push(ticket);
+  client.visites++;
+  client.ca += totalNet;
+  client.points = (client.points||0) + Math.round(totalNet);
+  client.lastVisit = ticket.dateDepot;
+  save();
+  toast('Ticket '+ticket.id+' cree');
+  nav('dashboard');
+}
+
+// NEW CLIENT WIZARD
+let newCliState={step:1,data:{}};
+
+function depotNewClient(){
+  newCliState={step:1,data:{type:'part',prefLavage:'standard',marketing:false}};
+  renderWizard();
+}
+
+function renderWizard(){
+  const s = newCliState.step;
+  const d = newCliState.data;
+  const labels = ['Identite','Contact','Preferences'];
+  const descs = ['Qui est votre nouveau client ?','Comment le joindre ?','Personnalisez son experience'];
+  
+  let html = '<div class="modal-head"><div><div class="modal-title">Nouveau client</div><div class="modal-sub">Creation guidee en 3 etapes</div></div><button class="btn btn-icon btn-ghost" onclick="closeModal()">x</button></div>';
+  
+  html += '<div class="wiz-steps">';
+  for(let i=1;i<=3;i++){
+    const cls = i<s?'done':i===s?'active':'';
+    const label = i<s?'v':i;
+    html += '<div class="wiz-step '+cls+'"><div class="wiz-step-circle">'+label+'</div><div><div class="wiz-step-sub">Etape '+i+'</div><div class="wiz-step-label">'+labels[i-1]+'</div></div></div>';
+    if(i<3) html += '<div class="wiz-connector '+(i<s?'filled':'')+'"></div>';
+  }
+  html += '</div>';
+  
+  html += '<div class="wiz-title">'+labels[s-1]+'</div>';
+  html += '<div class="wiz-desc">'+descs[s-1]+'</div>';
+  html += '<div id="wiz-body">'+renderWizStep(s,d)+'</div>';
+  
+  html += '<div class="wiz-footer">';
+  html += s>1 ? '<button class="btn" onclick="wizPrev()">Retour</button>' : '<button class="btn btn-ghost" onclick="closeModal()">Annuler</button>';
+  html += '<div class="wiz-progress"><div class="wiz-progress-bar"><div class="wiz-progress-fill" style="width:'+(s/3*100)+'%"></div></div><div style="font-size:10px;color:var(--text3);text-align:center;margin-top:4px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600">'+s+'/3</div></div>';
+  html += s<3 ? '<button class="btn btn-primary" onclick="wizNext()">Continuer</button>' : '<button class="btn btn-gold" onclick="wizSave()">CREER LE CLIENT</button>';
+  html += '</div>';
+  
+  openModal(html);
+}
+
+function renderWizStep(s,d){
+  if(s===1){
+    let h = '<div class="wiz-choice">';
+    h += '<div class="wiz-choice-card '+(d.type==='part'?'selected':'')+'" onclick="newCliState.data.type=\'part\';renderWizBody()"><div style="width:40px;height:40px;background:var(--bg4);border-radius:8px;display:flex;align-items:center;justify-content:center">P</div><div><div style="font-weight:600;font-size:13px">Particulier</div><div style="font-size:11px;color:var(--text3)">Client individuel</div></div></div>';
+    h += '<div class="wiz-choice-card '+(d.type==='b2b'?'selected':'')+'" onclick="newCliState.data.type=\'b2b\';renderWizBody()"><div style="width:40px;height:40px;background:var(--bg4);border-radius:8px;display:flex;align-items:center;justify-content:center">B</div><div><div style="font-weight:600;font-size:13px">Entreprise B2B</div><div style="font-size:11px;color:var(--text3)">Hotel, resto, clinique...</div></div></div>';
+    h += '</div>';
+    h += '<div class="form-row"><div class="form-field"><label>Prenom</label><input id="w-prenom" value="'+(d.prenom||'')+'" placeholder="Sophie"></div><div class="form-field"><label>Nom *</label><input id="w-nom" value="'+(d.nom||'')+'" placeholder="Martin"></div></div>';
+    h += '<div class="form-row"><div class="form-field"><label>Date de naissance</label><input type="date" id="w-naiss" value="'+(d.dateNaiss||'')+'"></div><div class="form-field"><label>Genre</label><select id="w-genre"><option value="">--</option><option value="f" '+(d.genre==='f'?'selected':'')+'>Femme</option><option value="h" '+(d.genre==='h'?'selected':'')+'>Homme</option></select></div></div>';
+    return h;
+  }
+  if(s===2){
+    let h = '<div class="form-row"><div class="form-field"><label>Telephone *</label><input id="w-tel" value="'+(d.tel||'')+'" placeholder="06 12 34 56 78"></div><div class="form-field"><label>Email</label><input type="email" id="w-email" value="'+(d.email||'')+'" placeholder="sophie@mail.fr"></div></div>';
+    h += '<div class="form-row"><div class="form-field"><label>Adresse</label><input id="w-adresse" value="'+(d.adresse||'')+'" placeholder="12 rue de la Republique"></div></div>';
+    h += '<div class="form-row"><div class="form-field"><label>Code postal</label><input id="w-cp" value="'+(d.cp||'')+'" placeholder="73000"></div><div class="form-field" style="flex:2"><label>Ville</label><input id="w-ville" value="'+(d.ville||'')+'" placeholder="Chambery"></div></div>';
+    return h;
+  }
+  let h = '<div style="margin-bottom:16px"><label style="font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;font-weight:600;display:block;margin-bottom:8px">Preference de lavage</label><div class="wiz-pref-grid">';
+  h += '<div class="wiz-pref-card '+(d.prefLavage==='eco'?'selected':'')+'" onclick="newCliState.data.prefLavage=\'eco\';renderWizBody()"><div class="wiz-pref-icon">Eco</div><div class="wiz-pref-title">Eco</div><div class="wiz-pref-desc">Produits doux</div></div>';
+  h += '<div class="wiz-pref-card '+(d.prefLavage==='standard'?'selected':'')+'" onclick="newCliState.data.prefLavage=\'standard\';renderWizBody()"><div class="wiz-pref-icon">Std</div><div class="wiz-pref-title">Standard</div><div class="wiz-pref-desc">Classique</div></div>';
+  h += '<div class="wiz-pref-card '+(d.prefLavage==='premium'?'selected':'')+'" onclick="newCliState.data.prefLavage=\'premium\';renderWizBody()"><div class="wiz-pref-icon">Pro</div><div class="wiz-pref-title">Premium</div><div class="wiz-pref-desc">Haute qualite</div></div>';
+  h += '</div></div>';
+  h += '<div class="form-row"><div class="form-field"><label>Allergies</label><input id="w-allergies" value="'+(d.allergies||'')+'" placeholder="Parfum fort, assouplissant..."></div></div>';
+  h += '<div class="form-row"><div class="form-field"><label>Notes internes</label><textarea id="w-notes" placeholder="Preferences, remarques...">'+(d.notes||'')+'</textarea></div></div>';
+  h += '<div class="wiz-check '+(d.marketing?'checked':'')+'" onclick="newCliState.data.marketing=!newCliState.data.marketing;renderWizBody()"><div class="wiz-check-box">'+(d.marketing?'v':'')+'</div><div><div style="font-size:13px;font-weight:600">Autorise SMS et emails marketing</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Offres, rappels, promotions (RGPD)</div></div></div>';
+  return h;
+}
+function renderWizBody(){
+  document.getElementById('wiz-body').innerHTML = renderWizStep(newCliState.step, newCliState.data);
+}
+function collectWiz(){
+  const s=newCliState.step, d=newCliState.data;
+  if(s===1){
+    d.prenom=document.getElementById('w-prenom').value.trim();
+    d.nom=document.getElementById('w-nom').value.trim();
+    d.dateNaiss=document.getElementById('w-naiss').value;
+    d.genre=document.getElementById('w-genre').value;
+    if(!d.nom){alert('Nom obligatoire');return false}
+  }
+  if(s===2){
+    d.tel=document.getElementById('w-tel').value.trim();
+    d.email=document.getElementById('w-email').value.trim();
+    d.adresse=document.getElementById('w-adresse').value.trim();
+    d.cp=document.getElementById('w-cp').value.trim();
+    d.ville=document.getElementById('w-ville').value.trim();
+    if(!d.tel){alert('Telephone obligatoire');return false}
+  }
+  if(s===3){
+    d.allergies=document.getElementById('w-allergies').value.trim();
+    d.notes=document.getElementById('w-notes').value.trim();
+  }
+  return true;
+}
+function wizNext(){if(!collectWiz())return;newCliState.step++;renderWizard()}
+function wizPrev(){collectWiz();newCliState.step--;renderWizard()}
+function wizSave(){
+  if(!collectWiz())return;
+  const d=newCliState.data;
+  const c={id:uid(),type:d.type,nom:d.nom,prenom:d.prenom||'',tel:d.tel,email:d.email||'',adresse:d.adresse||'',cp:d.cp||'',ville:d.ville||'',dateNaiss:d.dateNaiss||'',prefLavage:d.prefLavage||'standard',allergies:d.allergies||'',notes:d.notes||'',marketing:!!d.marketing,visites:0,ca:0,points:0,lastVisit:new Date().toISOString()};
+  DB.clients.push(c);
+  save();
+  depotState.clientId=c.id;
+  closeModal();
+  const active = document.querySelector('.nav-item.active').dataset.page;
+  if(active==='depot') depotRender();
+  else render(active);
+  toast('Client cree');
+}
+
+// PRODUCTION
+function rProduction(){
+  let html = '<div class="kanban">';
+  STATUS_ORDER.forEach(function(s){
+    const items = DB.tickets.filter(function(t){return t.status===s}).sort(function(a,b){return new Date(a.dateDepot)-new Date(b.dateDepot)});
+    html += '<div class="kan-col"><div class="kan-head"><div class="kan-title">'+STATUS_LABEL[s]+'</div><div class="kan-count">'+items.length+'</div></div><div class="kan-body">';
+    if(items.length===0) html += '<div style="text-align:center;color:var(--text3);font-size:11px;padding:18px 0">Aucun</div>';
+    items.forEach(function(t){
+      const late = new Date(t.datePrevu)<new Date() && t.status!=='pret';
+      html += '<div class="kan-card" onclick="viewTicket(\''+t.id+'\')" '+(late?'style="border-color:var(--danger)"':'')+'>';
+      html += '<div style="display:flex;justify-content:space-between"><span class="kan-card-id">'+t.id+'</span>'+(late?'<span class="badge b-red" style="font-size:9px">RETARD</span>':'')+'</div>';
+      html += '<div class="kan-card-title">'+t.clientNom+'</div>';
+      html += '<div style="font-size:11px;color:var(--text3)">'+t.articles.reduce(function(s,a){return s+a.qte},0)+' art. - '+fmtEur(t.total)+'</div>';
+      html += '<div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px;color:var(--text3)"><span>'+fmtDate(t.dateDepot)+'</span>';
+      if(s!=='pret') html += '<button class="btn btn-sm btn-primary" style="padding:3px 8px;font-size:10px" onclick="event.stopPropagation();advanceStatus(\''+t.id+'\')">-></button>';
+      html += '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function advanceStatus(id){
+  const t = DB.tickets.find(function(x){return x.id===id});
+  if(!t) return;
+  const idx = STATUS_ORDER.indexOf(t.status);
+  if(idx<STATUS_ORDER.length-1){
+    t.status = STATUS_ORDER[idx+1];
+    save();
+    render('production');
+    toast(id+' - '+STATUS_LABEL[t.status]);
+  }
+}
+
+function viewTicket(id){
+  const t = DB.tickets.find(function(x){return x.id===id});
+  if(!t) return;
+  let html = '<div class="modal-head"><div><div class="modal-title" style="color:var(--accent2)">'+t.id+'</div><div class="modal-sub">'+fmtDateTime(t.dateDepot)+'</div></div><button class="btn btn-icon btn-ghost" onclick="closeModal()">x</button></div>';
+  html += '<div style="margin-bottom:14px"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Client</div><div style="font-weight:600">'+t.clientNom+'</div></div>';
+  html += '<div style="margin-bottom:14px"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Statut</div><span class="badge '+STATUS_COLOR[t.status]+'">'+STATUS_LABEL[t.status]+'</span></div>';
+  html += '<div style="border:1px solid var(--border);border-radius:6px">';
+  t.articles.forEach(function(a){
+    const tf = DB.tarifs.find(function(x){return x.id===a.tId});
+    html += '<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid var(--border);font-size:13px"><span>'+a.qte+'x '+(tf?tf.nom:'?')+'</span><span>'+fmtEur((tf?tf.prix:0)*a.qte)+'</span></div>';
+  });
+  html += '<div style="display:flex;justify-content:space-between;padding:12px;background:var(--bg3);font-weight:600"><span>Total</span><span style="color:var(--accent2);font-family:Sora">'+fmtEur(t.total)+'</span></div>';
+  html += '</div>';
+  html += '<div style="margin-top:16px;text-align:right">';
+  const idx = STATUS_ORDER.indexOf(t.status);
+  if(t.status!=='pret'&&t.status!=='retire') html += '<button class="btn btn-primary" onclick="advanceStatus(\''+t.id+'\');closeModal()">Avancer -> '+STATUS_LABEL[STATUS_ORDER[idx+1]]+'</button>';
+  if(t.status==='pret') html += '<button class="btn btn-primary" onclick="retireTicket(\''+t.id+'\')">Remettre au client</button>';
+  html += '</div>';
+  openModal(html);
+}
+
+function retireTicket(id){
+  const t = DB.tickets.find(function(x){return x.id===id});
+  if(!t) return;
+  t.status='retire';t.paid=true;
+  save();
+  closeModal();
+  render('production');
+  toast('Ticket remis au client');
+}
+
+// RETRAIT
+function rRetrait(){
+  const ready = DB.tickets.filter(function(t){return t.status==='pret'}).sort(function(a,b){return new Date(a.dateDepot)-new Date(b.dateDepot)});
+  let html = '<div style="margin-bottom:18px"><input type="text" class="search" style="width:100%;max-width:500px;padding:12px" placeholder="Numero ticket ou nom client..." oninput="retraitFilter(this.value)"></div>';
+  html += '<div class="card"><div class="card-title">Commandes pretes <span class="badge b-green">'+ready.length+'</span></div>';
+  if(ready.length===0) html += '<div style="text-align:center;padding:30px;color:var(--text3)">Aucune commande en attente</div>';
+  html += '<div id="retrait-list">';
+  ready.forEach(function(t){
+    const age = daysSince(t.dateDepot);
+    html += '<div class="retrait-item" data-s="'+(t.id+' '+t.clientNom).toLowerCase()+'" style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg3);border-radius:6px;margin-bottom:8px">';
+    html += '<div style="width:40px;height:40px;background:var(--accent-soft);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--accent2);font-family:Sora;font-weight:700;font-size:11px">'+t.id.slice(-3)+'</div>';
+    html += '<div style="flex:1"><div style="font-weight:600">'+t.clientNom+'</div><div style="font-size:12px;color:var(--text3)">'+t.id+' - '+t.articles.reduce(function(s,a){return s+a.qte},0)+' art. - depose il y a '+age+'j</div></div>';
+    html += '<div style="text-align:right"><div style="font-family:Sora;font-weight:700;color:var(--accent2)">'+fmtEur(t.total)+'</div></div>';
+    html += '<button class="btn btn-primary" onclick="viewTicket(\''+t.id+'\')">Remettre</button>';
+    html += '</div>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function retraitFilter(q){
+  const ql = q.toLowerCase();
+  document.querySelectorAll('.retrait-item').forEach(function(el){
+    el.style.display = !ql || el.dataset.s.indexOf(ql)>-1 ? 'flex' : 'none';
+  });
+}
+
+// CLIENTS
+let clientsFilters={segment:'all',search:'',ville:'',sort:'ca_desc'};
+
+function filterClientsList(){
+  const f = clientsFilters;
+  let list = DB.clients.slice();
+  list = list.filter(function(c){
+    if(f.segment==='vip' && getLoyalty(c.points||c.ca||0).level.name!=='VIP') return false;
+    if(f.segment==='or' && getLoyalty(c.points||c.ca||0).level.name!=='Or') return false;
+    if(f.segment==='argent' && getLoyalty(c.points||c.ca||0).level.name!=='Argent') return false;
+    if(f.segment==='bronze' && getLoyalty(c.points||c.ca||0).level.name!=='Bronze') return false;
+    if(f.segment==='b2b' && c.type!=='b2b') return false;
+    if(f.segment==='inactifs'){
+      if(c.type==='b2b') return false;
+      if(!c.lastVisit || daysSince(c.lastVisit)<=60) return false;
+    }
+    if(f.segment==='anniv'){
+      if(!c.dateNaiss || new Date(c.dateNaiss).getMonth()!==new Date().getMonth()) return false;
+    }
+    if(f.search){
+      const s = (c.nom+' '+(c.prenom||'')+' '+c.tel+' '+(c.email||'')+' '+(c.ville||'')).toLowerCase();
+      if(s.indexOf(f.search.toLowerCase())===-1) return false;
+    }
+    if(f.ville && c.ville!==f.ville) return false;
+    return true;
+  });
+  const sorts = {
+    ca_desc:function(a,b){return b.ca-a.ca},
+    ca_asc:function(a,b){return a.ca-b.ca},
+    visites_desc:function(a,b){return b.visites-a.visites},
+    last_desc:function(a,b){return new Date(b.lastVisit||0)-new Date(a.lastVisit||0)},
+    nom_asc:function(a,b){return a.nom.localeCompare(b.nom)}
+  };
+  list.sort(sorts[f.sort]||sorts.ca_desc);
+  return list;
+}
+
+function countSegmentFn(seg){
+  const saved = clientsFilters.segment;
+  clientsFilters.segment = seg;
+  const n = filterClientsList().length;
+  clientsFilters.segment = saved;
+  return n;
+}
+
+function rClients(){
+  const list = filterClientsList();
+  const villes = [];
+  DB.clients.forEach(function(c){if(c.ville && villes.indexOf(c.ville)===-1)villes.push(c.ville)});
+  villes.sort();
+  const segs = [
+    ['all','Tous'],['vip','VIP'],['or','Or'],['argent','Argent'],['bronze','Bronze'],
+    ['inactifs','Inactifs 60j+'],['anniv','Anniv du mois'],['b2b','B2B']
+  ];
+  
+  let html = '<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">';
+  html += '<input type="text" class="search" style="flex:1;max-width:400px" placeholder="Nom, tel, email..." value="'+clientsFilters.search+'" oninput="clientsFilters.search=this.value;render(\'clients\')">';
+  html += '<button class="btn" onclick="nav(\'doublons\')">Detecter doublons</button>';
+  html += '<button class="btn btn-primary" onclick="depotNewClient()">+ Nouveau</button>';
+  html += '</div>';
+  
+  html += '<div class="seg-bar">';
+  segs.forEach(function(s){
+    const n = countSegmentFn(s[0]);
+    html += '<button class="seg '+(clientsFilters.segment===s[0]?'active':'')+'" onclick="clientsFilters.segment=\''+s[0]+'\';render(\'clients\')">'+s[1]+'<span class="seg-count">'+n+'</span></button>';
+  });
+  html += '</div>';
+  
+  html += '<div class="filter-bar">';
+  html += '<span class="filter-label">Ville</span><select class="filter-select" onchange="clientsFilters.ville=this.value;render(\'clients\')"><option value="">Toutes</option>';
+  villes.forEach(function(v){html += '<option value="'+v+'" '+(clientsFilters.ville===v?'selected':'')+'>'+v+'</option>'});
+  html += '</select>';
+  html += '<span class="filter-label" style="margin-left:auto">Tri</span><select class="filter-select" onchange="clientsFilters.sort=this.value;render(\'clients\')">';
+  html += '<option value="ca_desc" '+(clientsFilters.sort==='ca_desc'?'selected':'')+'>CA decroissant</option>';
+  html += '<option value="ca_asc" '+(clientsFilters.sort==='ca_asc'?'selected':'')+'>CA croissant</option>';
+  html += '<option value="visites_desc" '+(clientsFilters.sort==='visites_desc'?'selected':'')+'>Visites</option>';
+  html += '<option value="last_desc" '+(clientsFilters.sort==='last_desc'?'selected':'')+'>Recents</option>';
+  html += '<option value="nom_asc" '+(clientsFilters.sort==='nom_asc'?'selected':'')+'>Nom A-Z</option>';
+  html += '</select></div>';
+  
+  html += '<div style="margin-bottom:12px;font-size:12px;color:var(--text2)"><strong style="color:var(--text);font-size:14px">'+list.length+'</strong> resultats</div>';
+  html += '<div class="grid grid-3">';
+  list.forEach(function(c){
+    const loy = getLoyalty(c.points||c.ca||0);
+    const inactive = c.lastVisit && daysSince(c.lastVisit)>60 && c.type!=='b2b';
+    const birthday = c.dateNaiss && new Date(c.dateNaiss).getMonth()===new Date().getMonth();
+    const avatarCls = loy.level.name==='VIP'?'vip':loy.level.name==='Or'?'gold':'';
+    html += '<div class="client-card" onclick="viewClient(\''+c.id+'\')">';
+    html += '<div class="client-avatar '+avatarCls+'">'+(c.prenom||c.nom)[0]+c.nom[0]+'</div>';
+    html += '<div class="client-info"><div class="client-name">'+(c.prenom||'')+' '+c.nom+'</div>';
+    html += '<div class="client-sub">';
+    if(loy.level.name==='VIP') html += '<span class="badge badge-vip">VIP</span>';
+    else if(loy.level.name==='Or') html += '<span class="badge badge-gold">OR</span>';
+    else html += '<span class="badge" style="background:'+loy.level.color+'22;color:'+loy.level.color+';font-size:9px;padding:2px 5px">'+loy.level.name+'</span>';
+    if(inactive) html += '<span class="badge b-red" style="font-size:9px;padding:2px 5px">Inactif</span>';
+    if(birthday) html += '<span class="badge b-orange" style="font-size:9px;padding:2px 5px">Anniv</span>';
+    if(c.type==='b2b') html += '<span class="badge b-purple" style="font-size:9px;padding:2px 5px">B2B</span>';
+    html += '<span style="color:var(--text3)">'+(c.ville||'')+'</span>';
+    html += '</div></div>';
+    html += '<div class="client-stat"><div class="client-stat-val">'+fmtEur(c.ca)+'</div><div class="client-stat-lbl">'+c.visites+'x LTV</div></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+let clientViewState={activeTab:'apercu',clientId:null};
+
+function viewClient(id){
+  clientViewState={activeTab:'apercu',clientId:id};
+  renderClientView();
+}
+
+function renderClientView(){
+  const id = clientViewState.clientId;
+  const c = DB.clients.find(function(x){return x.id===id});
+  if(!c) return;
+  const tickets = DB.tickets.filter(function(t){return t.clientId===id}).sort(function(a,b){return new Date(b.dateDepot)-new Date(a.dateDepot)});
+  const loy = getLoyalty(c.points||c.ca||0);
+  
+  let html = '<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)">';
+  html += '<div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,'+loy.level.color+' 0%,#3a5a8a 100%);display:flex;align-items:center;justify-content:center;color:white;font-family:Sora;font-weight:700;font-size:22px;flex-shrink:0">'+(c.prenom||c.nom)[0]+c.nom[0]+'</div>';
+  html += '<div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-family:Sora;font-size:20px;font-weight:700">'+(c.prenom?c.prenom+' '+c.nom:c.nom)+'</div>';
+  html += '<span class="badge" style="background:'+loy.level.color+'22;color:'+loy.level.color+'">'+loy.level.name+(loy.level.remise?' -'+loy.level.remise+'%':'')+'</span>';
+  if(c.type==='b2b') html += '<span class="badge b-purple">B2B</span>';
+  html += '</div><div style="font-size:12px;color:var(--text3);margin-top:3px">'+c.tel+(c.email?' - '+c.email:'')+(c.ville?' - '+c.ville:'')+'</div></div>';
+  html += '<button class="btn btn-icon btn-ghost" onclick="closeModal()">x</button></div>';
+  
+  html += '<div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">';
+  html += '<button class="btn btn-sm btn-primary" onclick="closeModal();nav(\'depot\');setTimeout(function(){depotState.clientId=\''+id+'\';depotRender()},50)">Nouveau depot</button>';
+  if(c.tel) html += '<button class="btn btn-sm" onclick="clientSms(\''+id+'\')">SMS</button>';
+  if(c.email) html += '<button class="btn btn-sm" onclick="clientEmail(\''+id+'\')">Email</button>';
+  html += '<button class="btn btn-sm btn-danger" style="margin-left:auto" onclick="clientDelete(\''+id+'\')">Supprimer</button>';
+  html += '</div>';
+  
+  const tabs = [['apercu','Apercu'],['historique','Historique ('+tickets.length+')'],['infos','Infos'],['fidelite','Fidelite']];
+  html += '<div class="cli-tabs">';
+  tabs.forEach(function(t){
+    html += '<button class="cli-tab '+(clientViewState.activeTab===t[0]?'active':'')+'" onclick="clientViewState.activeTab=\''+t[0]+'\';renderClientView()">'+t[1]+'</button>';
+  });
+  html += '</div>';
+  
+  html += '<div>'+renderClientTab(c,tickets,loy)+'</div>';
+  
+  openModal(html, true);
+}
+
+function renderClientTab(c,tickets,loy){
+  const tab = clientViewState.activeTab;
+  if(tab==='apercu'){
+    const avgFreq = tickets.length>1 ? Math.round((new Date(tickets[0].dateDepot)-new Date(tickets[tickets.length-1].dateDepot))/86400000/(tickets.length-1)) : 0;
+    let h = '<div class="grid grid-4" style="margin-bottom:16px">';
+    h += '<div class="kpi"><div class="kpi-label">CA total</div><div class="kpi-value">'+fmtEur(c.ca)+'</div></div>';
+    h += '<div class="kpi"><div class="kpi-label">Visites</div><div class="kpi-value">'+c.visites+'</div><div class="kpi-sub">'+(avgFreq?'tous les '+avgFreq+'j':'')+'</div></div>';
+    h += '<div class="kpi"><div class="kpi-label">Panier moyen</div><div class="kpi-value">'+fmtEur(c.visites?c.ca/c.visites:0)+'</div></div>';
+    h += '<div class="kpi"><div class="kpi-label">Points</div><div class="kpi-value" style="color:'+loy.level.color+'">'+Math.round(c.points||c.ca||0)+'</div><div class="kpi-sub">'+(loy.next?loy.toNext+' pts -> '+loy.next.name:'Max')+'</div></div>';
+    h += '</div>';
+    if(loy.next){
+      h += '<div style="margin-bottom:16px"><div style="height:8px;background:var(--bg3);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,((c.points||c.ca||0)-loy.level.min)/(loy.next.min-loy.level.min)*100)+'%;background:'+loy.level.color+'"></div></div></div>';
+    }
+    // Mini chart 12 mois
+    const now = new Date();
+    const monthsData = [];
+    for(let i=11;i>=0;i--){
+      const d1 = new Date(now.getFullYear(),now.getMonth()-i,1);
+      const d2 = new Date(now.getFullYear(),now.getMonth()-i+1,1);
+      const mt = tickets.filter(function(t){return new Date(t.dateDepot)>=d1 && new Date(t.dateDepot)<d2});
+      monthsData.push({label:d1.toLocaleDateString('fr-FR',{month:'short'}).slice(0,3),ca:mt.reduce(function(s,t){return s+t.total},0)});
+    }
+    const maxCA = Math.max.apply(null, monthsData.map(function(m){return m.ca}).concat([1]));
+    h += '<div class="card"><div class="card-title">Evolution CA - 12 mois</div><div class="chart-bars">';
+    monthsData.forEach(function(m){
+      h += '<div class="chart-bar-wrap"><div style="font-size:9px;color:var(--text3)">'+(m.ca>0?Math.round(m.ca):'')+'</div><div class="chart-bar" style="height:'+(m.ca/maxCA*100)+'px"></div><div class="chart-label">'+m.label+'</div></div>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+  if(tab==='historique'){
+    let h = '<div style="border:1px solid var(--border);border-radius:6px;max-height:400px;overflow-y:auto">';
+    if(tickets.length===0) h += '<div style="padding:20px;text-align:center;color:var(--text3)">Aucun ticket</div>';
+    tickets.forEach(function(t){
+      h += '<div style="display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid var(--border);cursor:pointer" onclick="closeModal();viewTicket(\''+t.id+'\')">';
+      h += '<div><span style="font-family:Sora;color:var(--accent2);font-weight:600">'+t.id+'</span> <span style="color:var(--text3);margin-left:10px">'+fmtDate(t.dateDepot)+'</span></div>';
+      h += '<div><span class="badge '+(STATUS_COLOR[t.status]||'b-gray')+'">'+(STATUS_LABEL[t.status]||'Retire')+'</span> <span style="font-weight:600;margin-left:10px">'+fmtEur(t.total)+'</span></div>';
+      h += '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  if(tab==='infos'){
+    let h = '<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px">';
+    h += '<div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Date naissance</div><div>'+(c.dateNaiss?fmtDate(c.dateNaiss):'--')+'</div></div>';
+    h += '<div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Adresse</div><div>'+(c.adresse||'--')+'<br><span style="color:var(--text3)">'+(c.cp||'')+' '+(c.ville||'')+'</span></div></div>';
+    h += '<div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Preference lavage</div><div>'+(c.prefLavage||'standard')+'</div></div>';
+    h += '<div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Marketing</div><div>'+(c.marketing?'Autorise':'Refuse')+'</div></div>';
+    if(c.allergies) h += '<div style="grid-column:1/-1"><div style="font-size:11px;color:var(--warn);text-transform:uppercase;margin-bottom:4px">Allergies</div><div style="background:rgba(217,164,65,0.08);padding:10px;border-left:3px solid var(--warn);border-radius:4px">'+c.allergies+'</div></div>';
+    if(c.notes) h += '<div style="grid-column:1/-1"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Notes</div><div style="background:var(--bg3);padding:10px;border-radius:4px;font-style:italic">'+c.notes+'</div></div>';
+    h += '</div></div>';
+    return h;
+  }
+  if(tab==='fidelite'){
+    const points = Math.round(c.points||c.ca||0);
+    let h = '<div class="card" style="text-align:center;padding:30px">';
+    h += '<div style="width:80px;height:80px;border-radius:50%;background:'+loy.level.color+';margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:Sora;font-weight:700;font-size:26px;color:white">'+loy.level.name[0]+'</div>';
+    h += '<div style="font-family:Sora;font-size:20px;font-weight:700;color:'+loy.level.color+'">'+loy.level.name+'</div>';
+    h += '<div style="font-size:12px;color:var(--text3);margin-top:4px">'+(loy.level.remise?'Remise '+loy.level.remise+'%':'Aucune remise')+'</div>';
+    h += '<div style="margin-top:16px;font-family:Sora;font-size:36px;font-weight:700">'+points+' pts</div>';
+    if(loy.next) h += '<div style="font-size:11px;color:var(--text3);margin-top:4px">'+loy.toNext+' pts pour passer '+loy.next.name+'</div>';
+    h += '</div>';
+    h += '<div class="card" style="margin-top:14px"><div class="card-title">Les niveaux</div>';
+    LOYALTY_LEVELS.forEach(function(l){
+      h += '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;'+(l.name===loy.level.name?'font-weight:700':'')+'"><span style="color:'+l.color+'">'+l.name+'</span><span style="color:var(--text3)">'+l.min+'+ pts '+(l.remise?'- -'+l.remise+'%':'')+'</span></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  return '';
+}
+
+function clientSms(id){
+  const c = DB.clients.find(function(x){return x.id===id});
+  if(!c||!c.tel) return;
+  const msg = prompt('SMS pour '+(c.prenom||c.nom),'Bonjour, votre commande est prete. PressingPro');
+  if(msg) window.open('sms:'+c.tel.replace(/\s/g,'')+'?body='+encodeURIComponent(msg),'_blank');
+}
+function clientEmail(id){
+  const c = DB.clients.find(function(x){return x.id===id});
+  if(!c||!c.email) return;
+  window.open('mailto:'+c.email+'?subject='+encodeURIComponent('PressingPro'),'_blank');
+}
+function clientDelete(id){
+  if(!confirm('Supprimer ce client ?')) return;
+  DB.clients = DB.clients.filter(function(x){return x.id!==id});
+  DB.tickets = DB.tickets.filter(function(t){return t.clientId!==id});
+  save();
+  closeModal();
+  render('clients');
+  toast('Supprime');
+}
+
+// TARIFS
+function rTarifs(){
+  const byCat={};
+  DB.tarifs.forEach(function(t){if(!byCat[t.cat])byCat[t.cat]=[];byCat[t.cat].push(t)});
+  let html = '';
+  Object.keys(byCat).forEach(function(cat){
+    html += '<div class="card" style="margin-bottom:14px"><div class="card-title">'+cat+' - '+byCat[cat].length+' articles</div>';
+    html += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">';
+    byCat[cat].forEach(function(t){
+      html += '<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:12px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:500;font-size:13px">'+t.nom+'</div><div style="font-size:11px;color:var(--text3)">Delai '+t.duree+'h</div></div><div style="font-family:Sora;font-weight:600;color:var(--accent2)">'+fmtEur(t.prix)+'</div></div>';
+    });
+    html += '</div></div>';
+  });
+  return html;
+}
+
+// RAPPELS AUTO
+function computeRappels(){
+  const now = new Date();
+  const rappels = [];
+  DB.clients.forEach(function(c){
+    if(c.dateNaiss && c.type==='part'){
+      const bd = new Date(c.dateNaiss);
+      const thisYear = new Date(now.getFullYear(),bd.getMonth(),bd.getDate());
+      if(thisYear<now) thisYear.setFullYear(now.getFullYear()+1);
+      const daysUntil = Math.floor((thisYear-now)/86400000);
+      if(daysUntil>=0 && daysUntil<=7){
+        const nom = c.prenom||c.nom;
+        let desc = daysUntil===0?"Aujourd hui":daysUntil===1?"Demain":'Dans '+daysUntil+' jours';
+        rappels.push({type:'anniv',priority:daysUntil<=2?'high':'med',clientId:c.id,title:'Anniversaire '+nom,desc:desc,smsTemplate:'Joyeux anniversaire '+nom+' ! PressingPro vous offre -10% sur votre prochaine commande.'});
+      }
+    }
+    if(c.type==='part' && c.visites>=2){
+      const daysInactive = c.lastVisit?daysSince(c.lastVisit):999;
+      const nom = c.prenom||c.nom;
+      if(daysInactive>=60 && daysInactive<120){
+        rappels.push({type:'inactif',priority:'med',clientId:c.id,title:nom+' inactif',desc:'Aucune visite depuis '+daysInactive+' jours - LTV '+fmtEur(c.ca),smsTemplate:'Bonjour '+nom+', cela fait un moment ! PressingPro vous offre -15%.'});
+      } else if(daysInactive>=120){
+        rappels.push({type:'inactif',priority:'high',clientId:c.id,title:nom+' perdu ?',desc:'Aucune visite depuis '+daysInactive+' jours - LTV '+fmtEur(c.ca)+' a risque',smsTemplate:'Bonjour '+nom+', vous nous manquez ! -20% sur votre retour.'});
+      }
+    }
+  });
+  DB.tickets.forEach(function(t){
+    if(t.status==='pret'){
+      const days = daysSince(t.dateDepot);
+      if(days>=2 && days<10){
+        rappels.push({type:'retrait',priority:days>=5?'high':'med',clientId:t.clientId,ticketId:t.id,title:'Retrait en attente '+t.id,desc:t.clientNom+' - pret depuis '+days+' jours - '+fmtEur(t.total),smsTemplate:'Bonjour, votre commande '+t.id+' est prete depuis '+days+' jours. A recuperer chez PressingPro.'});
+      }
+    }
+  });
+  const traites = DB.rappelsTraites||[];
+  return rappels.filter(function(r){
+    const key = r.type+'_'+(r.ticketId||r.clientId);
+    const t = traites.find(function(x){return x.key===key});
+    if(!t) return true;
+    return daysSince(t.date)>7 && r.type!=='anniv';
+  }).sort(function(a,b){const p={high:0,med:1,low:2};return p[a.priority]-p[b.priority]});
+}
+
+function markTraite(key){
+  if(!DB.rappelsTraites) DB.rappelsTraites=[];
+  DB.rappelsTraites = DB.rappelsTraites.filter(function(x){return x.key!==key});
+  DB.rappelsTraites.push({key:key,date:new Date().toISOString()});
+  save();
+  render('rappels');
+  toast('Rappel traite');
+}
+
+function rRappels(){
+  const rappels = computeRappels();
+  const byType = {
+    anniv:rappels.filter(function(r){return r.type==='anniv'}),
+    inactif:rappels.filter(function(r){return r.type==='inactif'}),
+    retrait:rappels.filter(function(r){return r.type==='retrait'})
+  };
+  let html = '<div class="grid grid-3" style="margin-bottom:18px">';
+  html += '<div class="kpi" style="border-left:3px solid #e8bb6b"><div class="kpi-label">Anniversaires</div><div class="kpi-value">'+byType.anniv.length+'</div></div>';
+  html += '<div class="kpi" style="border-left:3px solid #d66060"><div class="kpi-label">Inactifs</div><div class="kpi-value">'+byType.inactif.length+'</div></div>';
+  html += '<div class="kpi" style="border-left:3px solid #4a7ec7"><div class="kpi-label">Retraits</div><div class="kpi-value">'+byType.retrait.length+'</div></div>';
+  html += '</div>';
+  
+  if(rappels.length===0){
+    html += '<div class="card" style="text-align:center;padding:50px"><div style="font-size:16px;font-weight:500">Aucun rappel a traiter</div><div style="font-size:13px;color:var(--text3);margin-top:6px">Tous les clients sont a jour</div></div>';
+    return html;
+  }
+  
+  const sections = [['anniv','Anniversaires','#e8bb6b'],['retrait','Retraits','#4a7ec7'],['inactif','Inactifs','#d66060']];
+  sections.forEach(function(sec){
+    const items = byType[sec[0]];
+    if(items.length===0) return;
+    html += '<div class="card" style="margin-bottom:14px"><div class="card-title" style="border-left:3px solid '+sec[2]+';padding-left:10px">'+sec[1]+' <span class="badge" style="background:'+sec[2]+'22;color:'+sec[2]+';margin-left:auto">'+items.length+'</span></div>';
+    items.forEach(function(r){
+      const c = DB.clients.find(function(x){return x.id===r.clientId});
+      const key = r.type+'_'+(r.ticketId||r.clientId);
+      const borderColor = r.priority==='high'?'var(--danger)':r.priority==='med'?'var(--warn)':'var(--border2)';
+      html += '<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:5px;margin-bottom:6px;border-left:3px solid '+borderColor+'">';
+      html += '<div style="flex:1"><div style="font-weight:600;font-size:13px;cursor:pointer" onclick="viewClient(\''+r.clientId+'\')">'+r.title+'</div><div style="font-size:12px;color:var(--text3);margin-top:2px">'+r.desc+'</div></div>';
+      if(c && c.tel){
+        const tpl = r.smsTemplate.replace(/'/g,"\\'");
+        html += '<button class="btn btn-sm" onclick="sendSms(\''+r.clientId+'\',\''+tpl+'\',\''+key+'\')">SMS</button>';
+      }
+      html += '<button class="btn btn-sm btn-ghost" onclick="markTraite(\''+key+'\')">Traite</button>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  return html;
+}
+
+function sendSms(clientId,tpl,key){
+  const c = DB.clients.find(function(x){return x.id===clientId});
+  if(!c) return;
+  const msg = prompt('Message pour '+(c.prenom||c.nom),tpl);
+  if(msg){
+    window.open('sms:'+c.tel.replace(/\s/g,'')+'?body='+encodeURIComponent(msg),'_blank');
+    markTraite(key);
+  }
+}
+
+// DOUBLONS
+function similarity(a,b){
+  if(!a||!b) return 0;
+  a=a.toLowerCase().trim();
+  b=b.toLowerCase().trim();
+  if(a===b) return 1;
+  const m=a.length,n=b.length;
+  if(Math.abs(m-n)>Math.max(m,n)*0.5) return 0;
+  const dp=[];
+  for(let i=0;i<=m;i++){dp[i]=[];for(let j=0;j<=n;j++)dp[i][j]=0}
+  for(let i=0;i<=m;i++)dp[i][0]=i;
+  for(let j=0;j<=n;j++)dp[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+  }
+  return 1 - dp[m][n]/Math.max(m,n);
+}
+
+function normPhone(p){
+  if(!p) return '';
+  let s = p.replace(/\D/g,'');
+  if(s.indexOf('33')===0 && s.length===11) s='0'+s.slice(2);
+  if(s.indexOf('0033')===0) s='0'+s.slice(4);
+  return s;
+}
+
+function normEmail(e){
+  if(!e) return '';
+  e = e.toLowerCase().trim();
+  const parts = e.split('@');
+  if(parts.length!==2) return e;
+  if(parts[1]==='gmail.com') return parts[0].split('+')[0].replace(/\./g,'')+'@gmail.com';
+  return e;
+}
+
+function findDuplicates(){
+  const pairs=[];
+  for(let i=0;i<DB.clients.length;i++){
+    for(let j=i+1;j<DB.clients.length;j++){
+      const a=DB.clients[i],b=DB.clients[j];
+      let score=0;
+      const reasons=[];
+      const phA = normPhone(a.tel), phB = normPhone(b.tel);
+      if(phA && phA===phB){score+=0.5;reasons.push('Tel identique')}
+      else if(phA && phB && phA.length>=9 && phB.length>=9 && phA.slice(-8)===phB.slice(-8)){score+=0.35;reasons.push('Tel proche')}
+      const emA = normEmail(a.email), emB = normEmail(b.email);
+      if(emA && emA===emB){score+=0.35;reasons.push('Email identique')}
+      const simN = similarity(a.nom,b.nom);
+      if(simN>=0.95){score+=0.25;reasons.push('Nom identique')}
+      else if(simN>=0.85){score+=0.20;reasons.push('Nom similaire')}
+      const simP = similarity(a.prenom||'',b.prenom||'');
+      if((a.prenom||b.prenom) && simP>=0.95){score+=0.15;reasons.push('Prenom identique')}
+      else if((a.prenom||b.prenom) && simP>=0.85){score+=0.12;reasons.push('Prenom similaire')}
+      if(a.dateNaiss && b.dateNaiss && a.dateNaiss===b.dateNaiss){score+=0.15;reasons.push('Date naiss identique')}
+      if(score>=0.4) pairs.push({a:a,b:b,score:Math.min(1,score),reasons:reasons});
+    }
+  }
+  return pairs.sort(function(x,y){return y.score-x.score});
+}
+
+function rDoublons(){
+  const pairs = findDuplicates();
+  let html = '<div class="grid grid-4" style="margin-bottom:18px">';
+  html += '<div class="kpi"><div class="kpi-label">Paires</div><div class="kpi-value">'+pairs.length+'</div></div>';
+  html += '<div class="kpi"><div class="kpi-label">Tres probables</div><div class="kpi-value" style="color:var(--danger)">'+pairs.filter(function(p){return p.score>=0.8}).length+'</div></div>';
+  html += '<div class="kpi"><div class="kpi-label">Probables</div><div class="kpi-value" style="color:var(--warn)">'+pairs.filter(function(p){return p.score>=0.6 && p.score<0.8}).length+'</div></div>';
+  html += '<div class="kpi"><div class="kpi-label">Possibles</div><div class="kpi-value">'+pairs.filter(function(p){return p.score<0.6}).length+'</div></div>';
+  html += '</div>';
+  
+  if(pairs.length===0){
+    html += '<div class="card" style="text-align:center;padding:50px"><div style="font-size:16px;font-weight:500">Base propre</div><div style="font-size:13px;color:var(--text3);margin-top:6px">Aucun doublon parmi les '+DB.clients.length+' clients</div></div>';
+    return html;
+  }
+  
+  pairs.forEach(function(p){
+    const lvl = p.score>=0.8?'high':p.score>=0.6?'med':'low';
+    const label = p.score>=0.8?'Tres probable':p.score>=0.6?'Probable':'Possible';
+    const bg = lvl==='high'?'rgba(214,96,96,0.15)':lvl==='med'?'rgba(217,164,65,0.15)':'rgba(139,109,199,0.15)';
+    const col = lvl==='high'?'#e88484':lvl==='med'?'#e8bb6b':'#a890d4';
+    html += '<div class="dup-card">';
+    html += '<div style="display:flex;justify-content:space-between;margin-bottom:10px"><div><span style="background:'+bg+';color:'+col+';padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600">'+label+' - '+Math.round(p.score*100)+'%</span><span style="margin-left:10px;font-size:12px;color:var(--text3)">'+p.reasons.join(' - ')+'</span></div>';
+    html += '<button class="btn btn-sm btn-primary" onclick="mergeDup(\''+p.a.id+'\',\''+p.b.id+'\')">Fusionner</button></div>';
+    html += '<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center">';
+    html += '<div class="dup-client"><div style="font-weight:600">'+(p.a.prenom||'')+' '+p.a.nom+'</div><div style="font-size:11px;color:var(--text3);margin-top:3px">'+(p.a.tel||'--')+'</div><div style="font-size:11px;color:var(--text3)">'+(p.a.email||'--')+'</div><div style="font-size:11px;color:var(--text3);margin-top:4px">'+fmtEur(p.a.ca)+' - '+p.a.visites+' visites</div></div>';
+    html += '<div class="dup-vs">VS</div>';
+    html += '<div class="dup-client"><div style="font-weight:600">'+(p.b.prenom||'')+' '+p.b.nom+'</div><div style="font-size:11px;color:var(--text3);margin-top:3px">'+(p.b.tel||'--')+'</div><div style="font-size:11px;color:var(--text3)">'+(p.b.email||'--')+'</div><div style="font-size:11px;color:var(--text3);margin-top:4px">'+fmtEur(p.b.ca)+' - '+p.b.visites+' visites</div></div>';
+    html += '</div></div>';
+  });
+  return html;
+}
+
+function mergeDup(aId,bId){
+  const a = DB.clients.find(function(c){return c.id===aId});
+  const b = DB.clients.find(function(c){return c.id===bId});
+  if(!a||!b) return;
+  if(!confirm('Fusionner '+(a.prenom||a.nom)+' et '+(b.prenom||b.nom)+' ?')) return;
+  ['prenom','nom','tel','email','adresse','cp','ville','dateNaiss','prefLavage','allergies','notes'].forEach(function(k){
+    if(!a[k] && b[k]) a[k]=b[k];
+  });
+  a.ca = (a.ca||0)+(b.ca||0);
+  a.visites = (a.visites||0)+(b.visites||0);
+  a.points = (a.points||0)+(b.points||0);
+  if(b.marketing) a.marketing = true;
+  DB.tickets.forEach(function(t){if(t.clientId===b.id){t.clientId=a.id;t.clientNom=a.prenom?a.prenom+' '+a.nom:a.nom}});
+  DB.clients = DB.clients.filter(function(c){return c.id!==b.id});
+  save();
+  render('doublons');
+  toast('Doublon fusionne');
+}
+
+// INIT
+render('dashboard');
+updateBadges();
+</script>
+</body>
+</html>
