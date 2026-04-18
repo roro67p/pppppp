@@ -1616,6 +1616,13 @@ function mergeDup(aId,bId){
   toast('Doublon fusionne');
 }
 
+// Attacher les clicks du menu
+document.querySelectorAll('.nav-item').forEach(function(n){
+  n.addEventListener('click',function(){
+    nav(n.dataset.page);
+  });
+});
+
 // INIT
 render('dashboard');
 updateBadges();
